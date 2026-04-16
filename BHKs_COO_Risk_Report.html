@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BHK's × 佛系使者阿夜｜COO 風控評估報告</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --paper-dark: #ede6d6;
+    --accent-red: #c0392b;
+    --accent-gold: #b8860b;
+    --accent-green: #1a6b3a;
+    --accent-orange: #d35400;
+    --rule: #0f0e0c22;
+    --muted: #5a5548;
+    --danger-bg: #fdf0ee;
+    --warning-bg: #fdf6e3;
+    --ok-bg: #eef6f1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* ─── HEADER ─── */
+  .cover {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 64px 72px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      #ffffff08 39px,
+      #ffffff08 40px
+    );
+    pointer-events: none;
+  }
+  .cover-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b8860b;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-badge::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: #b8860b;
+  }
+  .cover h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .cover h1 span {
+    color: #b8860b;
+  }
+  .cover-sub {
+    font-size: 14px;
+    color: #c8c0b0;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid #ffffff20;
+    padding-top: 28px;
+  }
+  .cover-meta-item {
+    padding-right: 24px;
+    border-right: 1px solid #ffffff15;
+    margin-right: 24px;
+  }
+  .cover-meta-item:last-child { border-right: none; }
+  .cover-meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888070;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .cover-meta-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--paper);
+  }
+
+  /* ─── VERDICT BAR ─── */
+  .verdict-bar {
+    background: var(--accent-red);
+    color: white;
+    padding: 18px 72px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .verdict-icon {
+    font-size: 22px;
+  }
+  .verdict-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .verdict-sub {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* ─── BODY ─── */
+  .body-wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 72px 80px;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-top: 56px;
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 28px;
+  }
+  .section-title .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin-right: 10px;
+    font-weight: 400;
+  }
+
+  /* ─── EXEC SUMMARY ─── */
+  .exec-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px 36px;
+    border-left: 5px solid #b8860b;
+    margin-bottom: 32px;
+  }
+  .exec-box p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    line-height: 2;
+    color: #ddd8cc;
+  }
+  .exec-box strong {
+    color: #f5c842;
+  }
+
+  /* ─── SCORE CARD ─── */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .score-card {
+    border: 1px solid var(--rule);
+    padding: 20px 16px;
+    text-align: center;
+    background: white;
+  }
+  .score-card-label {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .score-card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .score-card-max {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 2px;
+  }
+  .score-bar-wrap { margin-top: 10px; }
+  .score-bar {
+    height: 4px;
+    background: #e0dbd0;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+  }
+  .c-red   { color: var(--accent-red); }
+  .c-orange{ color: var(--accent-orange); }
+  .c-gold  { color: var(--accent-gold); }
+  .c-green { color: var(--accent-green); }
+  .bg-red  { background: var(--accent-red); }
+  .bg-orange{ background: var(--accent-orange); }
+  .bg-gold { background: var(--accent-gold); }
+  .bg-green{ background: var(--accent-green); }
+
+  .total-score {
+    background: var(--paper-dark);
+    border: 1px solid var(--rule);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 4px;
+  }
+  .total-score-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .total-score-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--accent-red);
+  }
+  .total-score-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: #ddd8cc;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .total-score-bar-fill {
+    height: 100%;
+    background: var(--accent-red);
+    border-radius: 4px;
+    width: 48%;
+  }
+  .total-verdict {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-red);
+  }
+
+  /* ─── RISK TABLE ─── */
+  .risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .risk-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper-dark);
+    font-weight: 500;
+  }
+  .risk-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.7;
+  }
+  .risk-table tr:hover td {
+    background: #faf7f0;
+  }
+  .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .tag-high   { background: #fde8e6; color: var(--accent-red); }
+  .tag-mid    { background: #fef3e2; color: var(--accent-orange); }
+  .tag-low    { background: #e8f5ee; color: var(--accent-green); }
+
+  /* ─── PROFIT MATRIX ─── */
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .matrix-box {
+    border: 1px solid var(--rule);
+    padding: 24px 24px;
+  }
+  .matrix-box-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .matrix-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--rule);
+    font-size: 14px;
+  }
+  .matrix-row:last-child { border-bottom: none; }
+  .matrix-row-label { color: var(--muted); }
+  .matrix-row-val {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+  .matrix-box.red-box {
+    background: var(--danger-bg);
+    border-color: #e8b0aa;
+  }
+  .matrix-box.green-box {
+    background: var(--ok-bg);
+    border-color: #a8d4b8;
+  }
+
+  /* ─── OPPORTUNITY COST ─── */
+  .opp-compare {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    align-items: center;
+  }
+  .opp-box {
+    border: 1px solid var(--rule);
+    padding: 24px;
+  }
+  .opp-box.dim {
+    background: var(--danger-bg);
+    border-color: #e8b0aa;
+    opacity: 0.9;
+  }
+  .opp-box.bright {
+    background: var(--ok-bg);
+    border-color: #a8d4b8;
+  }
+  .opp-vs {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .opp-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .opp-item {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--rule);
+    display: flex;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .opp-item:last-child { border-bottom: none; }
+  .opp-item .bullet { flex-shrink: 0; color: var(--accent-red); }
+  .opp-item .bullet.g { color: var(--accent-green); }
+
+  /* ─── DECISION FLOW ─── */
+  .decision-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .df-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--rule);
+  }
+  .df-row:last-child { border-bottom: none; }
+  .df-label {
+    padding: 20px 20px;
+    background: var(--paper-dark);
+    border-right: 1px solid var(--rule);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .df-content {
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+  .df-content ul {
+    list-style: none;
+    margin-top: 6px;
+  }
+  .df-content ul li::before {
+    content: '→ ';
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ─── CONDITION TERMS ─── */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .terms-cell {
+    background: var(--paper);
+    padding: 20px 22px;
+  }
+  .terms-cell-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b8860b;
+    margin-bottom: 6px;
+  }
+  .terms-cell-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .terms-cell-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── FINAL VERDICT ─── */
+  .final-verdict {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 40px;
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+  .fv-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 10px;
+  }
+  .fv-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: #f5f0e8;
+  }
+  .fv-text em {
+    color: #f5c842;
+    font-style: normal;
+  }
+  .fv-rating {
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .fv-rating-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 52px;
+    font-weight: 500;
+    color: var(--accent-red);
+    line-height: 1;
+  }
+  .fv-rating-label {
+    font-size: 11px;
+    color: #888;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--paper-dark);
+    border-top: 1px solid var(--rule);
+    padding: 20px 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    body { background: white; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .verdict-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .final-verdict { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ─── ANIMATION ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section {
+    animation: fadeUp 0.5s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.10s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.20s; }
+  .section:nth-child(6) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-badge">機密文件｜僅供總經理閱覽</div>
+  <h1>《佛系使者阿夜》<br><span>× BHK's 合作案</span><br>營運長風控評估報告</h1>
+  <div class="cover-sub">Buddhist God of Death × BHK's Nutraceuticals｜全媒體行銷置入專案</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">報告撰寫</div>
+      <div class="cover-meta-value">營運長辦公室</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">報告日期</div>
+      <div class="cover-meta-value">2025年 Q2</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">合作報價</div>
+      <div class="cover-meta-value">NT$ 200 萬</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">COO 建議</div>
+      <div class="cover-meta-value" style="color:#c0392b;">暫緩 / 重談</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ VERDICT BAR ══════════ -->
+<div class="verdict-bar">
+  <div class="verdict-icon">⚠</div>
+  <div class="verdict-text">綜合風控評分 48/100｜建議：不投入全額，優先重談條件或暫緩</div>
+  <div class="verdict-sub">ROI 不可追蹤｜回收週期 24+ 月｜轉換鏈過長</div>
+</div>
+
+<!-- ══════════ BODY ══════════ -->
+<div class="body-wrap">
+
+  <!-- §0 EXEC SUMMARY -->
+  <div class="section">
+    <div class="section-label">Executive Summary</div>
+    <div class="section-title"><span class="num">§ 0</span>總結摘要（供總經理速覽）</div>
+    <div class="exec-box">
+      <p>
+        三立電視以 <strong>NT$200萬</strong> 報價，邀請 BHK's 成為奇幻愛情劇《佛系使者阿夜》全劇唯一保健品置入品牌。
+        製作規格屬金鐘等級，目標受眾與 BHK's 核心客群高度重疊。
+        然而，從 <strong>獲利優先、風控導向</strong> 的角度評估，此案存在三項結構性缺陷：
+        ①播出時程 2027 年起，資金沉澱超過 24 個月；
+        ②電視置入至電商轉換鏈過長，ROI 無法有效追蹤；
+        ③合約保護條款明顯偏向媒體方，播期、時段、集數均保留異動彈性。
+        <strong>建議：以重談縮減版（100萬以內）或暫緩為優先策略，</strong>現階段同等預算配置於數位精準廣告效益更可控。
+      </p>
+    </div>
+  </div>
+
+  <!-- §1 SCORE -->
+  <div class="section">
+    <div class="section-label">Investment Scorecard</div>
+    <div class="section-title"><span class="num">§ 1</span>五維評分卡</div>
+
+    <div class="score-grid">
+      <div class="score-card">
+        <div class="score-card-label">受眾<br>吻合度</div>
+        <div class="score-card-num c-gold">72</div>
+        <div class="score-card-max">/ 100</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-bar-fill bg-gold" style="width:72%"></div></div>
+        </div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">ROI<br>可追蹤性</div>
+        <div class="score-card-num c-red">18</div>
+        <div class="score-card-max">/ 100</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-bar-fill bg-red" style="width:18%"></div></div>
+        </div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">資金<br>回收效率</div>
+        <div class="score-card-num c-red">22</div>
+        <div class="score-card-max">/ 100</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-bar-fill bg-red" style="width:22%"></div></div>
+        </div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">合約<br>保護程度</div>
+        <div class="score-card-num c-orange">35</div>
+        <div class="score-card-max">/ 100</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-bar-fill bg-orange" style="width:35%"></div></div>
+        </div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-label">品牌形象<br>加乘</div>
+        <div class="score-card-num c-gold">68</div>
+        <div class="score-card-max">/ 100</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-bar-fill bg-gold" style="width:68%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-score">
+      <div>
+        <div class="total-score-label">Weighted Total Score</div>
+        <div class="total-score-num">48 / 100</div>
+      </div>
+      <div class="total-score-bar-wrap">
+        <div class="total-score-bar-fill"></div>
+      </div>
+      <div class="total-verdict">⚑ 未達投資門檻（建議門檻 ≥ 65）</div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:8px; font-family:'DM Mono',monospace;">
+      * 加權比重：ROI可追蹤性 30%｜資金回收效率 25%｜合約保護 20%｜受眾吻合 15%｜品牌形象 10%
+    </p>
+  </div>
+
+  <!-- §2 RISK TABLE -->
+  <div class="section">
+    <div class="section-label">Risk Register</div>
+    <div class="section-title"><span class="num">§ 2</span>風險登錄表</div>
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th style="width:5%">#</th>
+          <th style="width:22%">風險項目</th>
+          <th style="width:10%">等級</th>
+          <th style="width:40%">風險說明</th>
+          <th style="width:23%">影響</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-family:'DM Mono',monospace; color:var(--muted); font-size:12px;">R-01</td>
+          <td style="font-weight:600;">播出期過遠<br><span style="font-size:12px; font-weight:400; color:var(--muted);">Timeline Risk</span></td>
+          <td><span class="tag tag-high">高風險</span></td>
+          <td>播出時程 2027 年起，簽約至曝光實現至少 24 個月。台灣保健品市場競爭快速迭代，2年後市場格局、競品態勢均不可預測。</td>
+          <td style="font-size:13px; color:var(--accent-red);">資金沉澱 NT$200萬，機會成本高</td>
+        </tr>
+        <tr>
+          <td style="font-family:'DM Mono',monospace; color:var(--muted); font-size:12px;">R-02</td>
+          <td style="font-weight:600;">ROI 無法量化<br><span style="font-size:12px; font-weight:400; color:var(--muted);">Measurement Risk</span></td>
+          <td><span class="tag tag-high">高風險</span></td>
+          <td>電視置入→電商購買，轉換鏈長達：看電視→記品牌→上網搜尋→進入官網→下單。無追蹤碼、無專屬優惠碼，無法歸因績效。</td>
+          <td style="font-size:13px; color:var(--accent-red);">年度行銷績效報告無法呈現此案貢獻</td>
+        </tr>
+        <tr>
+          <td style="font-family:'DM Mono',monospace; color:var(--muted); font-size:12px;">R-03</td>
+          <td style="font-weight:600;">合約條款偏弱<br><span style="font-size:12px; font-weight:400; color:var(--muted);">Contractual Risk</span></td>
+          <td><span class="tag tag-high">高風險</span></td>
+          <td>提案書明載：「三立保有播出日期、時段、集數異動彈性」；圖文廣編以「各媒體最終編輯審核為主」。BHK's 無法控制任何曝光時機與形式。</td>
+          <td style="font-size:13px; color:var(--accent-red);">客戶付款後無法保障履約品質</td>
+        </tr>
+        <tr>
+          <td style="font-family:'DM Mono',monospace; color:var(--muted); font-size:12px;">R-04</td>
+          <td style="font-weight:600;">收視率不確定<br><span style="font-size:12px; font-weight:400; color:var(--muted);">Viewership Risk</span></td>
+          <td><span class="tag tag-mid">中風險</span></td>
+          <td>台灣偶像劇收視率長期下行，即便金鐘主創亦無保證。BHK's 電商依賴主動搜尋購買，電視冷開機觸及效益有限。</td>
+          <td style="font-size:13px; color:var(--accent-orange);">品牌曝光量遠低於預期</td>
+        </tr>
+        <tr>
+          <td style="font-family:'DM Mono',monospace; color:var(--muted); font-size:12px;">R-05</td>
+          <td style="font-weight:600;">置入品質失控<br><span style="font-size:12px; font-weight:400; color:var(--muted);">Creative Risk</span></td>
+          <td><span class="tag tag-mid">中風險</span></td>
+          <td>戲劇橋段「不指定人選」且「順剪不重製」，BHK's 無法指定高知名度演員、無法要求補拍。品牌呈現品質取決於製作組當日決策。</td>
+          <td style="font-size:13px; color:var(--accent-orange);">品牌形象可能低於預期標準</td>
+        </tr>
+        <tr>
+          <td style="font-family:'DM Mono',monospace; color:var(--muted); font-size:12px;">R-06</td>
+          <td style="font-weight:600;">類別競品風險<br><span style="font-size:12px; font-weight:400; color:var(--muted);">Competitive Risk</span></td>
+          <td><span class="tag tag-low">低風險</span></td>
+          <td>合約提供「全劇唯一保健品」保護，無直接競品出現在同一劇集，此點為正面條件。</td>
+          <td style="font-size:13px; color:var(--accent-green);">品類獨占，風險可控</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- §3 PROFIT MATRIX -->
+  <div class="section">
+    <div class="section-label">Profit Scenario Analysis</div>
+    <div class="section-title"><span class="num">§ 3</span>獲利情境分析</div>
+    <div class="matrix">
+      <div class="matrix-box red-box">
+        <div class="matrix-box-title" style="color:var(--accent-red);">⚠ 悲觀情境（機率估計 55%）</div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">電視收視率</span>
+          <span class="matrix-row-val c-red">&lt; 0.5%</span>
+        </div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">FB總觀看達成</span>
+          <span class="matrix-row-val c-red">剛好50萬（下限保證）</span>
+        </div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">品牌搜尋增量</span>
+          <span class="matrix-row-val c-red">難以歸因測量</span>
+        </div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">直接銷售貢獻</span>
+          <span class="matrix-row-val c-red">≈ 0（無追蹤機制）</span>
+        </div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">等效CPM成本</span>
+          <span class="matrix-row-val c-red">NT$4,000+（極高）</span>
+        </div>
+        <div class="matrix-row" style="border-bottom:none; padding-top:12px;">
+          <span class="matrix-row-label" style="font-weight:600;">投資回報結論</span>
+          <span class="matrix-row-val c-red">虧損</span>
+        </div>
+      </div>
+      <div class="matrix-box green-box">
+        <div class="matrix-box-title" style="color:var(--accent-green);">✓ 樂觀情境（機率估計 20%）</div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">電視收視率</span>
+          <span class="matrix-row-val c-green">≥ 2%，引發社群討論</span>
+        </div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">FB總觀看</span>
+          <span class="matrix-row-val c-green">200萬+（超標4倍）</span>
+        </div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">品牌搜尋增量</span>
+          <span class="matrix-row-val c-green">可觀察到明顯搜尋峰值</span>
+        </div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">直接銷售貢獻</span>
+          <span class="matrix-row-val c-green">間接拉升 10–20%</span>
+        </div>
+        <div class="matrix-row">
+          <span class="matrix-row-label">等效CPM成本</span>
+          <span class="matrix-row-val c-green">NT$200–400（合理）</span>
+        </div>
+        <div class="matrix-row" style="border-bottom:none; padding-top:12px;">
+          <span class="matrix-row-label" style="font-weight:600;">投資回報結論</span>
+          <span class="matrix-row-val c-green">品牌形象正報酬</span>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:10px; font-family:'DM Mono',monospace;">
+      * 基準情境（機率 25%）：收視約1%，達基本曝光，無法量化ROI，屬品牌費用認列。
+    </p>
+  </div>
+
+  <!-- §4 OPP COST -->
+  <div class="section">
+    <div class="section-label">Opportunity Cost Comparison</div>
+    <div class="section-title"><span class="num">§ 4</span>機會成本比較：NT$200萬的最佳用途</div>
+    <div class="opp-compare">
+      <div class="opp-box dim">
+        <div class="opp-title">🎬 本案：電視置入（2027年）</div>
+        <div class="opp-item"><span class="bullet">✗</span>等待24個月才見曝光效益</div>
+        <div class="opp-item"><span class="bullet">✗</span>ROI 無法追蹤，無法歸因</div>
+        <div class="opp-item"><span class="bullet">✗</span>合約保護條款薄弱</div>
+        <div class="opp-item"><span class="bullet">✗</span>置入品質不可控</div>
+        <div class="opp-item"><span class="bullet">✗</span>收視率存在高度不確定性</div>
+        <div class="opp-item"><span class="bullet">✗</span>無銷售追蹤碼無法計算貢獻度</div>
+      </div>
+      <div class="opp-vs">VS</div>
+      <div class="opp-box bright">
+        <div class="opp-title">📈 替代方案：數位精準行銷（立即執行）</div>
+        <div class="opp-item"><span class="bullet g">✓</span>Meta/LINE 廣告 100萬：即時觸及30–50萬精準女性用戶，ROAS 可量化</div>
+        <div class="opp-item"><span class="bullet g">✓</span>KOL/醫師 KOC 合作 60萬：建立品牌信任感，帶動口碑轉換</div>
+        <div class="opp-item"><span class="bullet g">✓</span>LINE@自動化行銷升級 20萬：提升現有會員 LTV，降低獲客成本</div>
+        <div class="opp-item"><span class="bullet g">✓</span>新品開發或通路拓展 20萬：直接貢獻新收入來源</div>
+        <div class="opp-item"><span class="bullet g">✓</span>每一分錢均可出具 KPI 報告</div>
+        <div class="opp-item"><span class="bullet g">✓</span>彈性高，隨市場調整快</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §5 DECISION -->
+  <div class="section">
+    <div class="section-label">Decision Framework</div>
+    <div class="section-title"><span class="num">§ 5</span>三情境決策框架</div>
+    <div class="decision-flow">
+      <div class="df-row">
+        <div class="df-label">
+          <span style="color:var(--accent-red);">⊗</span>
+          情境 A<br>全額投入<br><small style="font-weight:400; font-size:12px;">NT$200萬</small>
+        </div>
+        <div class="df-content">
+          <strong style="color:var(--accent-red);">不建議</strong><br>
+          資金沉澱過長、ROI無法追蹤、合約保護不足，整體風險遠高於潛在品牌效益。
+          若 2027 年播出效果不如預期，此筆費用將完全無法回收，且屆時已錯失 2 年數位行銷機會。
+        </div>
+      </div>
+      <div class="df-row">
+        <div class="df-label">
+          <span style="color:var(--accent-gold);">◎</span>
+          情境 B<br>重談縮減版<br><small style="font-weight:400; font-size:12px;">NT$80–100萬</small>
+        </div>
+        <div class="df-content">
+          <strong style="color:var(--accent-gold);">可評估（附條件）</strong><br>
+          若三立願意在以下條件下讓步，可將此案定性為「品牌形象預算」而非行銷投資：
+          <ul style="margin-top:8px;">
+            <li>刪除幕後花絮（效益最不確定），保留戲劇橋段3次＋FB置入3則＋圖文廣編3篇</li>
+            <li>加入播出延誤補償條款（延誤超過6個月，提供額外媒體版位補償）</li>
+            <li>指定女主角程雨果（江齊飾）使用產品，確保主角綁定</li>
+            <li>提供專屬優惠碼於圖文廣編中，建立最低限度轉換追蹤</li>
+          </ul>
+        </div>
+      </div>
+      <div class="df-row" style="border-bottom:none;">
+        <div class="df-label">
+          <span style="color:var(--accent-green);">✓</span>
+          情境 C<br>暫緩觀望<br><small style="font-weight:400; font-size:12px;">NT$0（保留現金）</small>
+        </div>
+        <div class="df-content">
+          <strong style="color:var(--accent-green);">建議預設選項</strong><br>
+          現階段全額投入數位精準行銷，持續追蹤《佛系使者阿夜》播出口碑。
+          若 2026 年底前，收視首播表現優異（&gt;1.5%）、社群熱度高，再行評估追加合作（如加買圖文廣編或社群素材）。
+          此策略讓 BHK's 保有完整資金彈性，同時可在確定效果後再進場。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §6 IF PROCEED -->
+  <div class="section">
+    <div class="section-label">Negotiation Terms</div>
+    <div class="section-title"><span class="num">§ 6</span>若決定談判，必要爭取條款</div>
+    <div class="terms-grid">
+      <div class="terms-cell">
+        <div class="terms-cell-num">TERM 01</div>
+        <div class="terms-cell-title">播出保障條款</div>
+        <div class="terms-cell-desc">若播出延期超過 6 個月，三立需提供等值媒體補償（如：三立新聞網額外置版、FB額外觸及保證）。不接受「以實際執行情況調整」作為唯一說明。</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-cell-num">TERM 02</div>
+        <div class="terms-cell-title">指定角色綁定</div>
+        <div class="terms-cell-desc">戲劇橋段 3 次中，至少 2 次須由女主角程雨果（27歲都會職業女性）使用 BHK's 產品，確保品牌與最強受眾識別角色綁定。</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-cell-num">TERM 03</div>
+        <div class="terms-cell-title">優惠碼追蹤機制</div>
+        <div class="terms-cell-desc">所有圖文廣編及 FB 置入 PO 文中，須帶入 BHK's 專屬優惠碼（如：BHKSAYA）或 UTM 追蹤連結，讓電商後台可識別此合作的實際轉換貢獻。</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-cell-num">TERM 04</div>
+        <div class="terms-cell-title">素材審核權</div>
+        <div class="terms-cell-desc">置入影音 PO 文及圖文廣編上刊前，BHK's 須有 3 個工作日審稿權，確保品牌描述、成分說明符合 BHK's 官方說法，並符合食藥署法規要求。</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-cell-num">TERM 05</div>
+        <div class="terms-cell-title">總價壓縮至100萬</div>
+        <div class="terms-cell-desc">刪除「完全娛樂幕後花絮」（1式），以省下約 40–50萬估值。剩餘項目重新組合定價，目標將總合作金額壓縮至 NT$100萬以下。</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-cell-num">TERM 06</div>
+        <div class="terms-cell-title">分期付款結構</div>
+        <div class="terms-cell-desc">不接受一次付清。建議分三期：簽約付30%、開拍付30%、首播後付40%。降低因播出延誤或劇集品質不符預期所造成的財務損失風險。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL VERDICT -->
+  <div class="final-verdict">
+    <div>
+      <div class="fv-label">COO Final Recommendation</div>
+      <div class="fv-text">
+        以<em>獲利優先、風控導向</em>的判斷立場，本案現行條件下<em>不建議全額投入</em>。<br>
+        建議優先執行情境 C（暫緩觀望），現有 NT$200萬全數轉入數位精準行銷，<br>
+        持續追蹤劇集播出口碑，待 2026 年底評估後再決定是否以縮減版進場。<br>
+        若總經理基於品牌形象考量仍有意合作，建議依情境 B 重談，<br>
+        目標總價壓縮至 <em>NT$100萬以內</em>，並要求納入上述六項保護條款。
+      </div>
+    </div>
+    <div class="fv-rating">
+      <div class="fv-rating-num">48</div>
+      <div class="fv-rating-label">/ 100 · 不建議</div>
+    </div>
+  </div>
+
+</div><!-- /body-wrap -->
+
+<footer>
+  <span>BHK's 無瑕机力｜COO Office｜CONFIDENTIAL</span>
+  <span>風控評估報告 v1.0｜僅供決策參考</span>
+</footer>
+
+</body>
+</html>
